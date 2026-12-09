@@ -1,9 +1,9 @@
 {
   "name": "@absolutejs/esign-dropbox-sign",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Dropbox Sign adapter for @absolutejs/esign",
   "type": "module",
-  "license": "BSL-1.1",
+  "license": "BUSL-1.1",
   "author": "Alex Kahn",
   "sideEffects": false,
   "main": "./dist/index.js",
