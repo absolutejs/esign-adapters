@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Accepts @absolutejs/esign 0.0.2 as a peer"
+				}
+			],
+			"date": "2026-12-09",
+			"version": "0.0.3"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "License: production use depends on good standing under any commercial agreement with the Licensor, and the license gains a termination clause with a 30-day cure period"
 				}
 			],

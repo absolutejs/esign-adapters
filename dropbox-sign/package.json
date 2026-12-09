@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/esign-dropbox-sign",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Dropbox Sign adapter for @absolutejs/esign",
   "type": "module",
   "license": "BUSL-1.1",
@@ -31,11 +31,11 @@
   "devDependencies": {
     "typescript": "^5.9.3",
     "@types/node": "^22.0.0",
-    "@absolutejs/esign": "0.0.1",
+    "@absolutejs/esign": "0.0.2",
     "@absolutejs/changelog": "^0.6.0"
   },
   "peerDependencies": {
-    "@absolutejs/esign": "^0.0.1"
+    "@absolutejs/esign": ">=0.0.1 <0.1.0"
   },
   "publishConfig": {
     "access": "public"
