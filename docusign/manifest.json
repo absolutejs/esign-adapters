@@ -1,0 +1,31 @@
+{
+  "contract": 2,
+  "identity": {
+    "name": "@absolutejs/esign-docusign",
+    "category": "esign",
+    "tagline": "Send signature requests through DocuSign",
+    "description": "DocuSign adapter for @absolutejs/esign",
+    "docsUrl": "https://github.com/absolutejs/esign-adapters/tree/main/docusign"
+  },
+  "discovery": {
+    "intents": ["send signature requests through DocuSign"],
+    "keywords": ["esign", "docusign"]
+  },
+  "integration": {
+    "mode": "code-first",
+    "description": "Import @absolutejs/esign-docusign in application code."
+  },
+  "settings": {
+    "type": "object",
+    "properties": {}
+  },
+  "wiring": [],
+  "requires": {
+    "peers": [
+      {
+        "name": "@absolutejs/esign",
+        "range": ">=0.0.1 <0.1.0"
+      }
+    ]
+  }
+}

@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Expose a contract 2 package manifest for discovery by developers, agent catalogs and Doctor."
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.0.4"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "Accepts @absolutejs/esign 0.0.2 as a peer"
 				}

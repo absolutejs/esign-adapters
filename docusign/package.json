@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/esign-docusign",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "DocuSign adapter for @absolutejs/esign",
   "type": "module",
   "license": "BUSL-1.1",
@@ -12,14 +12,23 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./manifest": {
+      "types": "./manifest.d.mts",
+      "import": "./manifest.mjs",
+      "default": "./manifest.mjs"
+    },
+    "./manifest.json": "./manifest.json"
   },
   "files": [
     "dist",
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
-    "changelog.json"
+    "changelog.json",
+    "manifest.json",
+    "manifest.mjs",
+    "manifest.d.mts"
   ],
   "scripts": {
     "build": "bun build src/index.ts --outdir dist --target node --external '@absolutejs/esign' && tsc --project tsconfig.build.json",
@@ -44,5 +53,8 @@
     "type": "git",
     "url": "git+https://github.com/absolutejs/esign-adapters.git",
     "directory": "docusign"
+  },
+  "absolutejs": {
+    "manifestContract": 2
   }
 }

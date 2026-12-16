@@ -10,7 +10,7 @@
     },
     "docusign": {
       "name": "@absolutejs/esign-docusign",
-      "version": "0.0.3",
+      "version": "0.0.4",
       "devDependencies": {
         "@absolutejs/changelog": "^0.6.0",
         "@absolutejs/esign": "0.0.2",
@@ -23,7 +23,7 @@
     },
     "dropbox-sign": {
       "name": "@absolutejs/esign-dropbox-sign",
-      "version": "0.0.3",
+      "version": "0.0.4",
       "devDependencies": {
         "@absolutejs/changelog": "^0.6.0",
         "@absolutejs/esign": "0.0.2",

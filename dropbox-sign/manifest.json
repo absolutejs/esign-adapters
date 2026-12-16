@@ -1,0 +1,31 @@
+{
+  "contract": 2,
+  "identity": {
+    "name": "@absolutejs/esign-dropbox-sign",
+    "category": "esign",
+    "tagline": "Send signature requests through Dropbox Sign",
+    "description": "Dropbox Sign adapter for @absolutejs/esign",
+    "docsUrl": "https://github.com/absolutejs/esign-adapters/tree/main/dropbox-sign"
+  },
+  "discovery": {
+    "intents": ["send signature requests through Dropbox Sign"],
+    "keywords": ["esign", "dropbox", "sign"]
+  },
+  "integration": {
+    "mode": "code-first",
+    "description": "Import @absolutejs/esign-dropbox-sign in application code."
+  },
+  "settings": {
+    "type": "object",
+    "properties": {}
+  },
+  "wiring": [],
+  "requires": {
+    "peers": [
+      {
+        "name": "@absolutejs/esign",
+        "range": ">=0.0.1 <0.1.0"
+      }
+    ]
+  }
+}
