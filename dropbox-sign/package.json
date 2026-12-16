@@ -41,7 +41,7 @@
     "typescript": "^5.9.3",
     "@types/node": "^22.0.0",
     "@absolutejs/esign": "0.0.2",
-    "@absolutejs/changelog": "^0.6.0"
+    "@absolutejs/changelog": "^0.10.3"
   },
   "peerDependencies": {
     "@absolutejs/esign": ">=0.0.1 <0.1.0"

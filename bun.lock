@@ -12,7 +12,7 @@
       "name": "@absolutejs/esign-docusign",
       "version": "0.0.4",
       "devDependencies": {
-        "@absolutejs/changelog": "^0.6.0",
+        "@absolutejs/changelog": "^0.10.3",
         "@absolutejs/esign": "0.0.2",
         "@types/node": "^22.0.0",
         "typescript": "^5.9.3",
@@ -25,7 +25,7 @@
       "name": "@absolutejs/esign-dropbox-sign",
       "version": "0.0.4",
       "devDependencies": {
-        "@absolutejs/changelog": "^0.6.0",
+        "@absolutejs/changelog": "^0.10.3",
         "@absolutejs/esign": "0.0.2",
         "@types/node": "^22.0.0",
         "typescript": "^5.9.3",
@@ -36,7 +36,7 @@
     },
   },
   "packages": {
-    "@absolutejs/changelog": ["@absolutejs/changelog@0.6.0", "", { "dependencies": { "typescript": "^5.8.3" }, "bin": { "absolute-changelog": "dist/cli.js" } }, "sha512-bsCCN7PVubSQ07dcaZgoE8M46QDOYMz9+Idc//bmxZd2KRK2wG7W5jqAIvjotD7mZD/6pVfGyNCxE+VNoYguvA=="],
+    "@absolutejs/changelog": ["@absolutejs/changelog@0.10.3", "", { "dependencies": { "typescript": "^5.8.3" }, "bin": { "absolute-changelog": "dist/cli.js" } }, "sha512-gmDppNrcxGyyymcGBQ4odDmL3vYxGTlRposTprIe4T8fjJ+PHL6YGr0USeB21wdrYPCReC+DC2RfQU/eb2QMmQ=="],
 
     "@absolutejs/esign": ["@absolutejs/esign@0.0.1", "", { "peerDependencies": { "@absolutejs/linked-providers": ">=0.0.6 <0.1.0" } }, "sha512-Wcb5y6FF89vyNejYYxjyO+wElPo3XY0ej7I9X088LC6r1q8pY/9bvIx59wHWGFDZAvTkNPUkhbMYptyhgibFqQ=="],
 
