@@ -12,6 +12,6 @@
     "test": "bun test test"
   },
   "devDependencies": {
-    "@absolutejs/esign": "0.0.4"
+    "@absolutejs/esign": "0.0.5"
   }
 }

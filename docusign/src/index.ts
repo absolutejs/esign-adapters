@@ -12,6 +12,7 @@ import {
   type ProviderHttpOptions,
   type SignatureRequest,
   type OAuthTokens,
+  watchESignOAuth,
   watchESignProvider,
 } from "@absolutejs/esign";
 
@@ -350,7 +351,8 @@ export const docusignOAuth = (options: DocuSignOAuthOptions) => {
       expiresAt: new Date(Date.now() + data.expires_in * 1000).toISOString(),
     };
   };
-  return {
+  // Connecting and refreshing accounts is recorded for `@absolutejs/esign/health`.
+  return watchESignOAuth("docusign", {
     authorizationUrl(input: { redirectUri: string; state: string }) {
       validateReturnUrl(input.redirectUri);
       if (!input.state)
@@ -399,5 +401,5 @@ export const docusignOAuth = (options: DocuSignOAuthOptions) => {
         }[];
       }>;
     },
-  };
+  });
 };
