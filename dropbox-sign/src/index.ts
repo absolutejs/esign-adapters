@@ -12,6 +12,7 @@ import {
   type ProviderHttpOptions,
   type SignatureRequest,
   type OAuthTokens,
+  watchESignProvider,
 } from "@absolutejs/esign";
 
 type DropboxSignOptions = ProviderHttpOptions & {
@@ -99,7 +100,8 @@ export const dropboxSign = (options: DropboxSignOptions): ESignProvider => {
       );
     return data.signature_request;
   };
-  return {
+  // Every call is recorded for `@absolutejs/esign/health`.
+  return watchESignProvider({
     id: "dropbox-sign",
     capabilities: {
       embeddedSigning: true,
@@ -274,7 +276,7 @@ export const dropboxSign = (options: DropboxSignOptions): ESignProvider => {
         return null;
       }
     },
-  };
+  });
 };
 export type DropboxSignOAuthOptions = ProviderHttpOptions & {
   clientId: string;

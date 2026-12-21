@@ -3,6 +3,10 @@ import { docusign, docusignOAuth } from "../docusign/src/index";
 import { dropboxSign, dropboxSignOAuth } from "../dropbox-sign/src/index";
 import { createHmac } from "node:crypto";
 import {
+  clearESignHealthLog,
+  createESignHealthChecks,
+} from "@absolutejs/esign/health";
+import {
   validateRequest,
   documentDigest,
   reconcileSignatureRequest,
@@ -391,5 +395,37 @@ describe("Dropbox Sign", () => {
     expect(
       (await oauth.exchangeCode({ code: "code", state: "csrf" })).accessToken,
     ).toBe("token");
+  });
+});
+
+describe("health", () => {
+  test("the DocuSign and Dropbox Sign providers record their calls for esign health", async () => {
+    clearESignHealthLog();
+    try {
+      const down = (async () =>
+        new Response("unavailable", { status: 503 })) as unknown as typeof fetch;
+      const provider = ds(down);
+      for (let index = 0; index < 3; index += 1)
+        await expect(provider.createRequest(input())).rejects.toThrow("503");
+      expect(provider.verifyWebhook("{}", new Headers())).toBeNull();
+      await expect(db(down).getRequest("sig-1")).rejects.toThrow();
+      const checks = createESignHealthChecks({ graceMs: 0 });
+      const result = (name: string) =>
+        checks.find((check) => check.name === name)!.check();
+      const requests = await result("esign_requests");
+      expect(requests.status).toBe("fail");
+      expect(requests.message).toBe(
+        "Sending or cancelling an agreement failed 3 times in a row: the provider can't be reached",
+      );
+      expect(requests.observed?.failing).toEqual(["docusign:createRequest"]);
+      expect((await result("esign_status")).observed?.failing).toEqual([
+        "dropbox-sign:getRequest",
+      ]);
+      // One unverified callback doesn't count on its own.
+      expect((await result("esign_webhooks")).status).toBe("pass");
+      expect(JSON.stringify(requests)).not.toContain("token");
+    } finally {
+      clearESignHealthLog();
+    }
   });
 });

@@ -5,6 +5,17 @@
 		{
 			"changes": [
 				{
+					"detail": "The DocuSign provider records every call for `@absolutejs/esign/health` (E-sign 0.0.4): sending and cancelling agreements, signing sessions, status, downloads and webhook verification, by method, with no signer, document or token in what is kept. Nothing to wire; the E-sign peer range is now `>=0.0.4 <0.1.0`.",
+					"kind": "changed",
+					"summary": "Recorded for E-sign health checks"
+				}
+			],
+			"date": "2026-12-21",
+			"version": "0.0.5"
+		},
+		{
+			"changes": [
+				{
 					"kind": "added",
 					"summary": "Expose a contract 2 package manifest for discovery by developers, agent catalogs and Doctor."
 				}

@@ -5,40 +5,40 @@
     "": {
       "name": "@absolutejs/esign-adapters",
       "devDependencies": {
-        "@absolutejs/esign": "0.0.1",
+        "@absolutejs/esign": "0.0.4",
       },
     },
     "docusign": {
       "name": "@absolutejs/esign-docusign",
-      "version": "0.0.4",
+      "version": "0.0.5",
       "devDependencies": {
-        "@absolutejs/changelog": "^0.10.3",
-        "@absolutejs/esign": "0.0.2",
+        "@absolutejs/changelog": "^0.10.6",
+        "@absolutejs/esign": "0.0.4",
         "@types/node": "^22.0.0",
         "typescript": "^5.9.3",
       },
       "peerDependencies": {
-        "@absolutejs/esign": ">=0.0.1 <0.1.0",
+        "@absolutejs/esign": ">=0.0.4 <0.1.0",
       },
     },
     "dropbox-sign": {
       "name": "@absolutejs/esign-dropbox-sign",
-      "version": "0.0.4",
+      "version": "0.0.5",
       "devDependencies": {
-        "@absolutejs/changelog": "^0.10.3",
-        "@absolutejs/esign": "0.0.2",
+        "@absolutejs/changelog": "^0.10.6",
+        "@absolutejs/esign": "0.0.4",
         "@types/node": "^22.0.0",
         "typescript": "^5.9.3",
       },
       "peerDependencies": {
-        "@absolutejs/esign": ">=0.0.1 <0.1.0",
+        "@absolutejs/esign": ">=0.0.4 <0.1.0",
       },
     },
   },
   "packages": {
-    "@absolutejs/changelog": ["@absolutejs/changelog@0.10.3", "", { "dependencies": { "typescript": "^5.8.3" }, "bin": { "absolute-changelog": "dist/cli.js" } }, "sha512-gmDppNrcxGyyymcGBQ4odDmL3vYxGTlRposTprIe4T8fjJ+PHL6YGr0USeB21wdrYPCReC+DC2RfQU/eb2QMmQ=="],
+    "@absolutejs/changelog": ["@absolutejs/changelog@0.10.6", "", { "dependencies": { "typescript": "^5.8.3" }, "bin": { "absolute-changelog": "dist/cli.js" } }, "sha512-KJtg671t0smBpLoKRgxlgD7j9mzBdev3jKu7NFCV5GrNrHidKVzfMHauK/SFMJh0dtDNJ1KZMWNRKhZ9P2o++w=="],
 
-    "@absolutejs/esign": ["@absolutejs/esign@0.0.1", "", { "peerDependencies": { "@absolutejs/linked-providers": ">=0.0.6 <0.1.0" } }, "sha512-Wcb5y6FF89vyNejYYxjyO+wElPo3XY0ej7I9X088LC6r1q8pY/9bvIx59wHWGFDZAvTkNPUkhbMYptyhgibFqQ=="],
+    "@absolutejs/esign": ["@absolutejs/esign@0.0.4", "", { "peerDependencies": { "@absolutejs/health": ">=0.6.0 <0.8.0", "@absolutejs/linked-providers": ">=0.0.6 <0.1.0" }, "optionalPeers": ["@absolutejs/health"] }, "sha512-AgtKNnDrAyvUU+hBUKz5z9i28ghDEFthn2JkWyGfJ1qYZ6O879IGNL1I88/tOZ3lsK+n9/p0qPPv452j67bSAg=="],
 
     "@absolutejs/esign-docusign": ["@absolutejs/esign-docusign@workspace:docusign"],
 
@@ -51,9 +51,5 @@
     "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
     "undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
-
-    "@absolutejs/esign-docusign/@absolutejs/esign": ["@absolutejs/esign@0.0.2", "", { "peerDependencies": { "@absolutejs/linked-providers": ">=0.0.6 <0.1.0" } }, "sha512-JVUiTynflQOwmBlB6/FS2CQoFuRMQ8npXp0CAA780EUbySFbkY1BZo4sX8aWuNmcuD60LvvYWOagHRClno10lA=="],
-
-    "@absolutejs/esign-dropbox-sign/@absolutejs/esign": ["@absolutejs/esign@0.0.2", "", { "peerDependencies": { "@absolutejs/linked-providers": ">=0.0.6 <0.1.0" } }, "sha512-JVUiTynflQOwmBlB6/FS2CQoFuRMQ8npXp0CAA780EUbySFbkY1BZo4sX8aWuNmcuD60LvvYWOagHRClno10lA=="],
   }
 }
