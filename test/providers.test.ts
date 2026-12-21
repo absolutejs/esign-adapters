@@ -428,4 +428,37 @@ describe("health", () => {
       clearESignHealthLog();
     }
   });
+
+  test("connecting: DocuSign refusing the app's client secret fails at once; an expired refresh token warns", async () => {
+    clearESignHealthLog();
+    try {
+      const answering = (status: number) =>
+        docusignOAuth({
+          clientId: "client",
+          clientSecret: "secret",
+          environment: "sandbox",
+          fetch: (async () =>
+            new Response("{}", { status })) as unknown as typeof fetch,
+        });
+      const connection = () =>
+        createESignHealthChecks({ graceMs: 0 })
+          .find((check) => check.name === "esign_connection")!
+          .check();
+      await expect(answering(400).refresh("expired")).rejects.toThrow();
+      expect((await connection()).status).toBe("warn");
+      await expect(
+        answering(401).exchangeCode({
+          code: "code",
+          redirectUri: "https://app.test/callback",
+        }),
+      ).rejects.toThrow();
+      const refused = await connection();
+      expect(refused.status).toBe("fail");
+      expect(refused.message).toContain(
+        "refuses the app's client ID and secret",
+      );
+    } finally {
+      clearESignHealthLog();
+    }
+  });
 });
