@@ -12,6 +12,7 @@ import {
   type ProviderHttpOptions,
   type SignatureRequest,
   type OAuthTokens,
+  watchESignProvider,
 } from "@absolutejs/esign";
 
 type DocuSignOptions = ProviderHttpOptions & {
@@ -106,7 +107,8 @@ export const docusign = (options: DocuSignOptions): ESignProvider => {
         `/envelopes/${encodeURIComponent(id)}?include=recipients,custom_fields`,
       )
     ).json() as Promise<Envelope>;
-  return {
+  // Every call is recorded for `@absolutejs/esign/health`.
+  return watchESignProvider({
     id: "docusign",
     capabilities: {
       embeddedSigning: true,
@@ -303,7 +305,7 @@ export const docusign = (options: DocuSignOptions): ESignProvider => {
         return null;
       }
     },
-  };
+  });
 };
 export type DocuSignOAuthOptions = ProviderHttpOptions & {
   clientId: string;
