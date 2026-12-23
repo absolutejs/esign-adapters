@@ -17,3 +17,13 @@ Use a DocuSign integration key with an approved redirect URI and configure Conne
 Signature requests use embedded recipients. Open `createSigningSession().url` as a top-level navigation, then reconcile after returning. Both combined PDF and completion certificate downloads require a completed envelope.
 
 References: [Create envelope](https://developers.docusign.com/docs/esign-rest-api/reference/envelopes/envelopes/create/), [recipient view](https://www.docusign.com/blog/developers/deep-dive-the-embedded-signing-recipient-view), [Connect HMAC](https://www.docusign.com/blog/developers/manually-authenticating-hmac-signatures-docusign-connect-webhook-configurations).
+
+## Health
+
+Nothing to wire: `docusign()` and `docusignOAuth()` record every call for the checks in
+`@absolutejs/esign/health` (`esign_requests`, `esign_signing`, `esign_status`,
+`esign_downloads`, `esign_webhooks` and `esign_connection`). Requests to
+DocuSign go through `requestProvider`, which gives each a 30-second deadline
+(`timeoutMs`), never follows redirects, and turns a refusal into an
+`ESignError` with a code and status but none of DocuSign's response body. A
+webhook that doesn't verify counts toward `esign_webhooks`.
